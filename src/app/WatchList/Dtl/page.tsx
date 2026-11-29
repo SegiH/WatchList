@@ -824,26 +824,6 @@ export default function WatchListDtl() {
                                                   </FieldRow>
                                              }
 
-                                             {editing && (
-                                                  <FieldRow label="">
-                                                       <select className="wl-select"
-                                                            value={src?.WatchListItemID}
-                                                            onChange={(e) => setField("WatchListItemID", e.target.value)}>
-                                                            <option value="-1">Please select</option>
-                                                            {(isAdding
-                                                                 ? formattedNamesWithId
-                                                                 : watchListItems?.sort((a: IWatchListItem, b: IWatchListItem) =>
-                                                                      String(a.WatchListItemName) > String(b.WatchListItemName)
-                                                                           ? (watchListSortDirection === "ASC" ? 1 : -1)
-                                                                           : (watchListSortDirection === "ASC" ? -1 : 1)
-                                                                 )
-                                                            )?.map((it: IWatchListItem, i: number) => (
-                                                                 <option key={i} value={it?.WatchListItemID}>{it?.WatchListItemName}</option>
-                                                            ))}
-                                                       </select>
-                                                  </FieldRow>
-                                             )}
-
                                              <FieldRow label="Name:">
                                                   {view ? (
                                                        watchListDtl?.IMDB_URL !== undefined
@@ -863,8 +843,29 @@ export default function WatchListDtl() {
                                                             renderInput={(params: TextFieldProps) => <TextField {...params} label="Search" />}
                                                        />
                                                   )}
+
                                                   {view && watchListDtl?.Archived === 1 && <span className="wl-archived">&nbsp;(A)</span>}
                                              </FieldRow>
+
+                                             {editing && (
+                                                  <FieldRow label="">
+                                                       <select className="wl-select"
+                                                            value={src?.WatchListItemID}
+                                                            onChange={(e) => setField("WatchListItemID", e.target.value)}>
+                                                            <option value="-1">Please select</option>
+                                                            {(isAdding
+                                                                 ? formattedNamesWithId
+                                                                 : watchListItems?.sort((a: IWatchListItem, b: IWatchListItem) =>
+                                                                      String(a.WatchListItemName) > String(b.WatchListItemName)
+                                                                           ? (watchListSortDirection === "ASC" ? 1 : -1)
+                                                                           : (watchListSortDirection === "ASC" ? -1 : 1)
+                                                                 )
+                                                            )?.map((it: IWatchListItem, i: number) => (
+                                                                 <option key={i} value={it?.WatchListItemID}>{it?.WatchListItemName}</option>
+                                                            ))}
+                                                       </select>
+                                                  </FieldRow>
+                                             )}
 
                                              <FieldRow label="Start Date:">
                                                   {view

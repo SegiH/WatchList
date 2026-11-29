@@ -229,7 +229,7 @@ export default function BugLogs() {
                                                   Add Bug Log
                                              </Button>
 
-                                             <span className="leftMargin40">
+                                             <span className="leftMargin40 user-select-none">
                                                   Show Active Bug Logs
                                                   <input type="checkbox" checked={showActiveBugLogs} onChange={(event) => setShowActiveBugLogs(event.target.checked)} />
                                              </span>

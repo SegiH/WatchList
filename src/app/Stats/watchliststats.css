@@ -37,16 +37,16 @@
 /* ===================== Dashboard ===================== */
 
 .stats-dashboard {
-    @apply max-w-[1400px] mx-auto p-[1rem];
+    @apply max-w-[1400px] mx-auto p-[1rem] select-none;
 }
 
 .stats-grid {
-    @apply grid rounded-[5px] gap-[1rem] mb-[2rem];
+    @apply grid rounded-[5px] gap-[1rem] mb-[2rem] select-none;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
 .stat-card {
-    @apply rounded-[15px];
+    @apply rounded-[15px] select-none;
 }
 
 

@@ -307,8 +307,8 @@ export default function Data() {
 
             <div>
                 <span>
-                    <span className="firstItem">
-                        <span>Select section</span>
+                    <span>
+                        <span className="user-select-none">Select section</span>
                     </span>
 
                     <select className="leftMargin selectStyle editing" value={activeSection} onChange={(event) => activeSectionChangeHandler(event.target.value)}>

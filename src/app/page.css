@@ -61,7 +61,7 @@ input:checked + .slider:before { @apply translate-x-[26px]; }
 /* ---------------- TABLE ---------------- */
 
 table.simpleTable {
-  @apply w-[fit-content] m-[0] border border-collapse border-[black] rounded-[8px] font-[Arial,sans-serif];
+  @apply w-[fit-content] m-[0] border border-collapse border-[black] rounded-[8px] font-[Arial,sans-serif] select-none;
 }
 
 table.simpleTable:last-child {
@@ -89,6 +89,7 @@ table.simpleTable:last-child {
   position: relative;
   left: 50px;
   width: 175px;
+  user-select: none;
 }
 
 .autoComplete {
@@ -148,6 +149,10 @@ table.simpleTable:last-child {
 .fullWidthInput { @apply min-w-[300px]; }
 
 .fontStyle { @apply font-["Brush_Script_MT",cursive]!; }
+
+.hamburger-container {
+  @apply select-none;
+}
 
 .hamburger-icon {
   @apply fixed text-[3xl] cursor-pointer z-[999999] transition-transform duration-[0.3s] ease-[ease-in-out] items-center scale-[2];
@@ -323,19 +328,19 @@ table.simpleTable:last-child {
 }
 
 .pageNavigationBarLeftTop {
-  @apply cursor-pointer relative inline-block scale-[3] top-[-2px] right-[-95px];
+  @apply cursor-pointer relative inline-block scale-[3] top-[-2px] right-[-95px] select-none;
 }
 
 .pageNavigationBarLeft {
-  @apply cursor-pointer relative scale-[3] right-[-25px];
+  @apply cursor-pointer relative scale-[3] right-[-25px] select-none;
 }
 
 .pageNavigationBarRight {
-  @apply cursor-pointer relative inline-block ml-auto scale-[3] mr-[75px];
+  @apply cursor-pointer relative inline-block ml-auto scale-[3] mr-[75px] select-none;
 }
 
 .pageNavigationBarRightTop {
-  @apply cursor-pointer relative inline-block scale-[3] ml-auto mr-[75px]!;
+  @apply cursor-pointer relative inline-block scale-[3] ml-auto mr-[75px]! select-none;
 }
 
 .pageNavigationBar.noTabs {
@@ -442,7 +447,7 @@ table.simpleTable:last-child {
 }
 
 .tabLabel {
-  @apply items-center text-center cursor-pointer font-[normal] h-full rounded-[10px] border-[none];
+  @apply items-center text-center cursor-pointer font-[normal] h-full rounded-[10px] border-[none] select-none;
 }
 
 .textLabel { @apply font-[700] break-words; }
@@ -531,11 +536,19 @@ table.simpleTable:last-child {
 }
 
 .show-item {
-  @apply border border-dashed rounded-[15px] mb-[45px] mr-[55px] overflow-hidden text-center w-[175px] flex flex-col items-center;
+  @apply border border-dashed rounded-[15px] mb-[45px] mr-[55px] overflow-hidden text-center w-[175px] flex flex-col items-center select-none;
 }
 
 .show-title {
   @apply inline-flex min-h-[40px] max-h-[50px] leading-[1.2] overflow-hidden justify-center items-center text-center px-[5px];
+}
+
+.user-select-none {
+  @apply select-none;
+}
+
+.SegiTable {
+  @apply select-none;
 }
 
 /* ---------------- SPINNER ---------------- */

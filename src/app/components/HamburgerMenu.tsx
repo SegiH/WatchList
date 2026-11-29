@@ -467,7 +467,7 @@ const HamburgerMenu = () => {
 
                               {(activeRoute === "Items") && (
                                    <div className="hamburger-menu-row">
-                                        <span className="firstItem" title="Show WatchListItems with missing images">
+                                        <span title="Show WatchListItems with missing images">
                                              <span>No Image</span>
                                         </span>
 

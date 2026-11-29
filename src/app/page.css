@@ -76,6 +76,10 @@ table.simpleTable:last-child {
   @apply p-[12px] text-left text-[14px] border border-[#ddd] border-b;
 }
 
+.dark .simpleTable td input {
+   @apply bg-[white];
+}
+
 .simpleTable td:first-child {
   @apply font-[700];
 }

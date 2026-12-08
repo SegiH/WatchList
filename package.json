@@ -67,5 +67,13 @@
   "packageManager": "pnpm@8.15.4",
   "allowScripts": {
     "unrs-resolver@1.11.1": true
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@>=7.0.0 <7.1.0": ">=7.1.0",
+      "cross-spawn@>=7.0.4 <7.1.0": ">=7.1.0",
+      "cross-spawn@>=7.0.0 <7.1.1": ">=7.1.1",
+      "minimatch@>=11.0.6 <=11.0.9": ">=11.0.10"
+    }
   }
 }

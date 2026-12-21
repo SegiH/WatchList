@@ -1,0 +1,533 @@
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.upcoming-episodes {
+    height: 100%;
+    overflow-y: auto;
+    background: #030712;
+    padding: 16px;
+    color: #f9fafb;
+    box-sizing: border-box;
+}
+
+.upcoming-episodes-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.upcoming-episodes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.upcoming-episodes-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.upcoming-episodes-header span {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+
+/* =========================================
+   SHOW CARD
+========================================= */
+
+.episode-show-card {
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 9px;
+    transition: border-color 0.2s ease;
+}
+
+.episode-show-card:hover {
+    border-color: #374151;
+}
+
+
+/* =========================================
+   SHOW BACKDROP
+========================================= */
+
+.episode-show-backdrop {
+    position: relative;
+    height: 120px;
+    overflow: hidden;
+    background-color: #1f2937;
+}
+
+.episode-show-backdrop > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    z-index: 0;
+    transition: transform 0.4s ease;
+}
+
+.episode-show-backdrop-content {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 10px;
+    z-index: 2;
+}
+
+.episode-show-backdrop-content h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.episode-show-card:hover .episode-show-backdrop > img {
+    transform: scale(1.03);
+}
+
+.episode-show-backdrop-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 7, 18, 0.92) 0%,
+            rgba(3, 7, 18, 0.7) 45%,
+            rgba(3, 7, 18, 0.25) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(3, 7, 18, 0.6),
+            transparent
+        );
+}
+
+.episode-show-link {
+    position: absolute;
+    right: 14px;
+    bottom: 13px;
+    z-index: 3;
+    color: #fff;
+    font-size: 11px;
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 5px 9px;
+    border-radius: 5px;
+    transition: background 0.2s ease;
+}
+
+.episode-show-link:hover {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.episode-show-overview {
+    max-width: 75%;
+    margin: 3px 0 0;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #d1d5db;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.episode-show-stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 10px;
+    color: #d1d5db;
+}
+
+
+/* =========================================
+   EPISODE INFORMATION
+========================================= */
+
+.episode-show-info {
+    padding: 10px 14px 12px;
+    min-width: 0;
+}
+
+
+/* =========================================
+   NEXT EPISODE
+========================================= */
+
+.next-episode {
+    margin: 0;
+}
+
+.next-episode-badge {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.next-episode-date {
+    font-size: 11px;
+    color: #34d399;
+    font-weight: 600;
+}
+
+.next-episode-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.next-episode-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.next-episode-overview {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #9ca3af;
+    margin: 5px 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.next-episode-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e5e7eb;
+    margin-top: 5px;
+}
+
+.next-episode-title span {
+    font-size: 10px;
+    color: #6b7280;
+    margin-left: 7px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   NETWORK
+========================================= */
+
+.episode-show-network {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 6px 10px;
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    flex-shrink: 0;
+    min-height: 32px;
+    box-sizing: border-box;
+}
+
+.episode-show-network img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 55px;
+    max-height: 24px;
+    object-fit: contain;
+}
+
+.episode-show-network-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.network-country {
+    display: block;
+    font-size: 9px;
+    color: #9ca3af;
+}
+
+.network-name {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* =========================================
+   LAST EPISODE
+========================================= */
+
+.last-episode {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin: 10px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px solid #1f2937;
+    box-sizing: border-box;
+}
+
+.last-episode-badge {
+    background: rgba(156, 163, 175, 0.12);
+    color: #9ca3af;
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.last-episode-date {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.last-episode-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.last-episode-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.last-episode-overview {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #9ca3af;
+    margin: 5px 0 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.last-episode-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-top: 5px;
+}
+
+.last-episode-title span {
+    font-size: 10px;
+    color: #6b7280;
+    margin-left: 7px;
+    font-weight: 400;
+}
+
+/* =========================================
+   PREVIOUS EPISODE
+========================================= */
+
+.previous-episode {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin: 10px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px solid #1f2937;
+    box-sizing: border-box;
+}
+
+.previous-episode-date {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+.previous-episode-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.previous-episode-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.previous-episode-title {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 5px;
+}
+
+.previous-episode-title span {
+    font-size: 10px;
+    color: #6b7280;
+    margin-left: 7px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   NO UPCOMING EPISODE
+========================================= */
+
+.no-upcoming-episode {
+    font-size: 11px;
+    color: #6b7280;
+    margin: 4px 0;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.episode-show-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 9px;
+    font-size: 10px;
+    color: #6b7280;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.upcoming-episodes-empty {
+    padding: 30px;
+    text-align: center;
+    color: #9ca3af;
+    background: #111827;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.upcoming-episodes::-webkit-scrollbar {
+    width: 7px;
+}
+
+.upcoming-episodes::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 10px;
+}
+
+.upcoming-episodes::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}
+
+.upcoming-episodes::-webkit-scrollbar-track {
+    background: #030712;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .upcoming-episodes {
+        padding: 10px;
+    }
+
+    .episode-show-backdrop {
+        height: 125px;
+    }
+
+    .episode-show-backdrop-content {
+        left: 12px;
+        right: 12px;
+        bottom: 10px;
+    }
+
+    .episode-show-backdrop-content h3 {
+        font-size: 16px;
+    }
+
+    .episode-show-link {
+        right: 10px;
+        bottom: 10px;
+        font-size: 10px;
+    }
+
+    .episode-show-info {
+        padding: 9px 11px 10px;
+    }
+
+    .episode-show-network {
+        padding: 4px 7px;
+        gap: 6px;
+    }
+
+    .episode-show-network img {
+        max-width: 40px;
+        max-height: 20px;
+    }
+
+    .episode-show-overview {
+        max-width: 85%;
+        font-size: 9px;
+    }
+
+    .network-country {
+        font-size: 8px;
+    }
+
+    .network-name {
+        font-size: 10px;
+    }
+
+    .next-episode-header {
+        gap: 8px;
+    }
+
+    .next-episode-overview {
+        -webkit-line-clamp: 1;
+    }
+}

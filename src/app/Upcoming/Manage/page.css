@@ -1,0 +1,343 @@
+/* =========================================
+   MANAGE SHOWS MODAL
+========================================= */
+
+.wl-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 9999;
+}
+
+/* =========================================
+   MODAL CONTENT
+========================================= */
+
+.wl-modal .manage-shows-modal {
+    display: flex;
+    flex-direction: column;
+
+    width: 700px;
+    max-width: 100%;
+
+    height: 85vh;
+    max-height: 850px;
+
+    padding: 20px;
+
+    background: #030712;
+    color: #f9fafb;
+
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.wl-modal .upcoming-episodes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid #1f2937;
+}
+
+.wl-modal .upcoming-episodes-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #f9fafb;
+    margin: 0;
+}
+
+.wl-modal .upcoming-episodes-header span {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* =========================================
+   HEADER ACTIONS
+========================================= */
+
+.wl-modal .manage-shows-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.wl-modal .manage-shows-actions button {
+    white-space: nowrap;
+}
+
+/* =========================================
+   SCROLLABLE SHOW LIST
+========================================= */
+
+.wl-modal .manage-shows-scroll {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 5px;
+}
+
+/* Scrollbar */
+
+.wl-modal .manage-shows-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.wl-modal .manage-shows-scroll::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 10px;
+}
+
+.wl-modal .manage-shows-scroll::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}
+
+.wl-modal .manage-shows-scroll::-webkit-scrollbar-track {
+    background: #030712;
+}
+
+/* =========================================
+   SHOW CARD
+========================================= */
+
+.wl-modal .episode-show-card {
+    overflow: hidden;
+
+    margin-bottom: 12px;
+
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 9px;
+
+    transition: border-color 0.2s ease;
+}
+
+.wl-modal .episode-show-card:hover {
+    border-color: #374151;
+}
+
+/* =========================================
+   SHOW BACKDROP
+========================================= */
+
+.wl-modal .manage-shows-backdrop {
+    position: relative;
+
+    height: 120px;
+
+    overflow: hidden;
+
+    background-color: #1f2937;
+}
+
+.wl-modal .manage-shows-backdrop img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 35%;
+
+    transition: transform 0.4s ease;
+}
+
+.wl-modal .episode-show-card:hover .manage-shows-backdrop img {
+    transform: scale(1.03);
+}
+
+/* =========================================
+   BACKDROP CONTENT
+========================================= */
+
+.wl-modal .episode-show-backdrop-content {
+    position: absolute;
+
+    left: 16px;
+    right: 16px;
+    bottom: 10px;
+
+    z-index: 2;
+}
+
+.wl-modal .episode-show-backdrop-content h3 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #fff;
+
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.wl-modal .episode-show-backdrop-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(90deg,
+            rgba(3, 7, 18, 0.92) 0%,
+            rgba(3, 7, 18, 0.7) 45%,
+            rgba(3, 7, 18, 0.25) 100%),
+        linear-gradient(0deg,
+            rgba(3, 7, 18, 0.6),
+            transparent);
+}
+
+/* =========================================
+   SHOW DETAILS
+========================================= */
+
+.wl-modal .episode-show-info {
+    padding: 10px 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.wl-modal .episode-show-footer {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    font-size: 10px;
+    color: #6b7280;
+}
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.wl-modal .manage-show-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.wl-modal .manage-show-delete button {
+    background: rgba(239, 68, 68, 0.08);
+    transition: background 0.2s ease;
+}
+
+.wl-modal .manage-show-delete button:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.wl-modal .upcoming-episodes-empty {
+    padding: 30px;
+
+    text-align: center;
+
+    color: #9ca3af;
+
+    background: #111827;
+    border-radius: 8px;
+
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .wl-modal {
+        padding: 10px;
+    }
+
+    .wl-modal .manage-shows-modal {
+        width: 100%;
+        height: 90vh;
+        padding: 14px;
+    }
+
+    .wl-modal .upcoming-episodes-header {
+        gap: 6px;
+    }
+
+    .wl-modal .upcoming-episodes-header h2 {
+        font-size: 17px;
+    }
+
+    .wl-modal .manage-shows-actions {
+        gap: 2px;
+    }
+
+    .wl-modal .manage-shows-actions .MuiButton-root {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .wl-modal .manage-shows-backdrop {
+        height: 110px;
+    }
+
+    .wl-modal .episode-show-backdrop-content {
+        left: 12px;
+        right: 12px;
+        bottom: 10px;
+    }
+
+    .wl-modal .episode-show-backdrop-content h3 {
+        font-size: 15px;
+    }
+
+    .wl-modal .episode-show-info {
+        padding: 8px 10px;
+    }
+
+    .wl-modal .episode-show-footer {
+        gap: 6px;
+        font-size: 9px;
+    }
+
+    .wl-modal .upcoming-episodes-header {
+        align-items: flex-start;
+        padding-top: 16px;
+    }
+
+    .wl-modal .manage-shows-actions {
+        margin-top: 8px;
+    }
+}

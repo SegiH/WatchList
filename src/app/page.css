@@ -77,7 +77,7 @@ table.simpleTable:last-child {
 }
 
 .dark .simpleTable td input {
-   @apply bg-[white];
+   @apply bg-[white] text-[black];
 }
 
 .simpleTable td:first-child {

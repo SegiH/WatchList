@@ -36,20 +36,25 @@ const Tabs = () => {
      return (
           <>
                {isClient && loggedInCheck === APIStatus.Success && !isError && !hideTabs && !isLoading && !isAdding && !isEditing && activeRoute !== "" && typeof routes !== "undefined" && routes !== null && !modalVisible && (
-                    <div className="tabBar">
+                    <div className="tabBar zIndex">
                          {Object.keys(routes).length > 0 && Object.keys(routes)
                               .filter((routeName) => {
-                                   return routes[routeName].RequiresAuth === true
-                                        && routeName !== "Setup"
-                                        && routeName !== "Search"
-                                        && (routeName !== "Data" || (routeName === "Data" && isAdmin() === true && typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter((section) => { return section.label === "Data" }).length > 0))
-                                        && (routeName !== "Admin" || (routeName === "Admin" && ((isAdmin() === true && typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter((section) => { return section.label === "Admin" }).length > 0)))) // You cannot dynamically set Enabled on this route so don't call isEnabled()
-                                        && (routeName !== "Items" || (routeName === "Items" && isEnabled("/Items")))
-                                        && (routeName !== "BugLogs" || (routeName === "BugLogs" && !demoMode && isAdmin() === true && typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter(section => { return section.label === "BugLogs" }).length === 1))  // You cannot dynamically set Enabled on this route so don't call isEnabled()
-                                        && (routeName !== "Stats" || (routeName === "Stats" && isEnabled("/Stats") && typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter((section) => { return section.label === "Stats" }).length > 0)
-                                        )
-                              }
-                              )
+                                   return (
+                                        (routeName === "WatchList" && loggedInCheck === APIStatus.Success)
+                                        ||
+                                        (routeName === "Items" && loggedInCheck === APIStatus.Success && isEnabled("/Items"))
+                                        ||
+                                        (routeName === "Stats" && loggedInCheck === APIStatus.Success && isEnabled("/Stats") && typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter((section) => { return section.label === "Stats" }).length > 0)
+                                        ||
+                                        (routeName === "BugLogs" && loggedInCheck === APIStatus.Success && !demoMode && isAdmin() === true && typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter(section => { return section.label === "BugLogs" }).length === 1)
+                                        ||
+                                        (routeName === "Data" && isAdmin() && typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter((section) => { return section.label === "Data" }).length > 0)
+                                        ||
+                                        (routeName === "Upcoming" && loggedInCheck === APIStatus.Success && typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter((section) => { return section.label === "Upcoming" }).length > 0)
+                                        ||
+                                        (routeName === "Admin" && isAdmin()&& typeof visibleSections !== "undefined" && visibleSections !== null && visibleSections.filter((section) => { return section.label === "Admin" }).length > 0)
+                                   )
+                              })
                               .map((routeName, index) => {
                                    return (
                                         <span key={index} className={`tab ${String(activeRoute) === String(routes[routeName].Name) ? "tabActive" : ""}`}>

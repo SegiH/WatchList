@@ -47,6 +47,9 @@ const StatsIconComponent = <StatsIcon className="icon" />;
 import WatchListIcon from "@mui/icons-material/Movie";
 const WatchListIconComponent = <WatchListIcon className="icon" />;
 
+import UpcomingIcon from "@mui/icons-material/Upcoming";
+const UpcomingIconComponent = <WatchListIcon className="icon" />;
+
 import WatchListItemsIcon from "@mui/icons-material/SmartDisplay";
 
 import { AdminContextType } from "./contexts/AdminContextType";
@@ -76,6 +79,8 @@ import ComposeProviders from './components/ComposeProviders';
 
 import IRouteList, { RouteKey } from './interfaces/IRoute';
 import ISearchTmdb from './interfaces/ISearchTmdb';
+import { UpcomingEpisodeContextType } from './contexts/UpcomingEpisodeContextType';
+import IUpcomingEpisode from './interfaces/IUpcomingEpisode';
 const WatchListItemsIconComponent = <WatchListItemsIcon className="icon" />;
 
 const DataContext = createContext({} as DataContextType);
@@ -100,6 +105,7 @@ const WatchListContext = createContext({} as WatchListContextType);
 const WatchListDtlContext = createContext({} as WatchListDtlContextType);
 const WatchListCardContext = createContext({} as WatchListCardContextType);
 const SharedLayoutContext = createContext({} as SharedLayoutContextType);
+const UpcomingEpisodeContext = createContext({} as UpcomingEpisodeContextType);
 
 interface DataProviderProps {
      children?: ReactNode;
@@ -169,6 +175,9 @@ const DataProvider = ({
      const [watchListTypes, setWatchListTypes] = useState<IWatchListType[]>([]);
      const [watchListTypesLoadingCheck, setWatchListTypesLoadingCheck] = useState(APIStatus.Idle);
 
+     const [upcomingEpisodes, setUpcomingEpisodes] = useState<IUpcomingEpisode[]>([]);
+     const [upcomingEpisodesLoadingCheck, setUpcomingEpisodesLoadingCheck] = useState(APIStatus.Idle);
+
      const [watchListSortColumn, setWatchListSortColumn] = useState("");
      const [watchListSortDirection, setWatchListSortDirection] = useState("");
      const [visibleSectionChoices, setVisibleSectionChoices] = useState<any>(null);
@@ -234,6 +243,14 @@ const DataProvider = ({
                Path: "/Data",
                Icon: AdminConsoleIconComponent,
                RequiresAuth: true,
+               Enabled: true
+          },
+          Upcoming: {
+               Name: "Upcoming",
+               DisplayName: "Upcoming",
+               Path: "/Upcoming",
+               Icon: UpcomingIconComponent,
+               RequiresAuth: false,
                Enabled: true
           },
           Admin: {
@@ -461,6 +478,29 @@ const DataProvider = ({
 
                setWatchListTypes(getWatchListTypesResult[1]);
                setWatchListTypesLoadingCheck(APIStatus.Success);
+
+               setIsLoading(false);
+          } catch (e: any) {
+               setErrorMessage("Failed to get WatchList Types with the error " + e.message);
+               setIsError(true);
+               return;
+          }
+     }
+
+     const getUpcomingEpisodes = async () => {
+          try {
+               const upcomingEpisodesResponse = await fetch(`/api/GetUpcomingEpisodes`, { credentials: 'include' });
+
+               const getUpcomingEpisodesResult = await upcomingEpisodesResponse.json();
+
+               if (getUpcomingEpisodesResult[0] !== "OK") {
+                    setErrorMessage("Failed to get Upcoming Episodes with the error " + getUpcomingEpisodesResult[1]);
+                    setIsError(true);
+                    return;
+               }
+
+               setUpcomingEpisodes(getUpcomingEpisodesResult[1]);
+               setUpcomingEpisodesLoadingCheck(APIStatus.Success);
 
                setIsLoading(false);
           } catch (e: any) {
@@ -881,6 +921,7 @@ const DataProvider = ({
                                    { value: "5", label: "Data" },
                               ]
                               : []),
+                         { value: "6", label: "Upcoming" },
                          { value: "1", label: "Items" },
                          { value: "2", label: "Stats" },
                     ];
@@ -895,6 +936,7 @@ const DataProvider = ({
                                    { value: "5", label: "Data" },
                               ]
                               : []),
+                         { value: "6", label: "Upcoming" },
                          { value: "2", label: "Stats" },
                          { value: "1", label: "Items" },
                     ];
@@ -970,7 +1012,7 @@ const DataProvider = ({
           if (demoMode) {
                setDemoModeNotificationVisible(true);
 
-               const newRoutes = {
+               /*const newRoutes = {
                     WatchList: {
                          Name: "WatchList",
                          DisplayName: "WatchList",
@@ -1019,6 +1061,14 @@ const DataProvider = ({
                          RequiresAuth: true,
                          Enabled: true
                     },
+                    Upcoming: {
+                         Name: "Upcoming",
+                         DisplayName: "Upcoming",
+                         Path: "/Upcoming",
+                         Icon: UpcomingIconComponent,
+                         RequiresAuth: true,
+                         Enabled: true
+                    },
                     Admin: {
                          Name: "Admin",
                          DisplayName: "Admin",
@@ -1027,9 +1077,9 @@ const DataProvider = ({
                          RequiresAuth: true,
                          Enabled: false
                     }
-               };
+               };*/
 
-               setRoutes(newRoutes);
+               setRoutes(routeList);
 
                // Init demo watchlist
                const demoWatchListPayload = require("./demo/index").demoWatchListPayload;
@@ -1244,6 +1294,21 @@ const DataProvider = ({
           }
      }, [demoMode, isLoggedInCheck, watchListSourcesLoadingCheck, watchListTypesLoadingCheck]);
 
+     // Get WatchListTypes
+     useEffect(() => {
+          if (!isLoggedInCheck()) return;
+
+          if (demoMode) {
+               return;
+          }
+
+          if (watchListTypesLoadingCheck === APIStatus.Success && upcomingEpisodesLoadingCheck === APIStatus.Idle) {
+               setUpcomingEpisodesLoadingCheck(APIStatus.Loading);
+
+               getUpcomingEpisodes();
+          }
+     }, [demoMode, isLoggedInCheck, upcomingEpisodesLoadingCheck, watchListTypesLoadingCheck]);
+
      /* useEffect that routes the current user */
      useEffect(() => {
           if (routes === null) {
@@ -1281,6 +1346,8 @@ const DataProvider = ({
                     const id = queryParams.split("=")[1];
                     openDetailClickHandler(parseInt(id, 10), "Items");
                     return;
+               } else if (currentPath === "/Upcoming" || currentPath === "/Upcoming/Manage") {
+                    setActiveRoute("Upcoming");
                } else if (findRouteByPath.length !== 1) { // Path wasn't found so use default route
                     newRoute = defaultRoute.replace("/", "");
 
@@ -1411,6 +1478,7 @@ const DataProvider = ({
                setVisibleSectionChoices(newVisibleSectionChoices);
 
                const newVisibleSections = [
+                    { value: "6", label: "Upcoming" },
                     { value: "2", label: "Stats" },
                     { value: "1", label: "Items" },
                ];
@@ -1455,7 +1523,8 @@ const DataProvider = ({
      const watchListContextValues = { autoAdd, filteredWatchList, hideTabs, tmdbSearchEnabled, isLoading, lastPage, modalVisible, searchTerm, setActiveRoute, setIsAdding, setIsEditing, setModalVisible, watchListSortingCheck };
      const watchListDtlContextValues = { BrokenImageIconComponent, CancelIconComponent, demoMode, EditIconComponent, getMissingPoster, getWatchList, imageHeight, imageIsValid, imageWidth, tmdbSearchEnabled, isAdding, isEditing, isLoading, modalVisible, pullToRefreshEnabled, recommendationsEnabled, SaveIconComponent, setErrorMessage, setIsAdding, setIsEditing, setIsError, setIsLoading, setModalVisible, setStillWatching, showSearch, stillWatching, watchListSortDirection, watchListSources, writeLog };
      const watchListStatsContextValues = { demoMode, errorMessage, ratingMax, setIsError, setErrorMessage };
-
+     const upcomingEpisodeContextValues = { getUpcomingEpisodes, upcomingEpisodes, upcomingEpisodesLoadingCheck };
+//UpcomingEpisode
      const baseProviders = [
           { Provider: DataContext.Provider, value: dataContextValues },
           { Provider: ErrorContext.Provider, value: errorContextValues },
@@ -1474,6 +1543,7 @@ const DataProvider = ({
           { Provider: WatchListContext.Provider, value: watchListContextValues },
           { Provider: WatchListDtlContext.Provider, value: watchListDtlContextValues },
           { Provider: WatchListStatsContext.Provider, value: watchListStatsContextValues },
+          { Provider: UpcomingEpisodeContext.Provider, value: upcomingEpisodeContextValues },
      ];
 
      // Admin-only blocks — keep them grouped under a single condition when rendering
@@ -1498,4 +1568,4 @@ const DataProvider = ({
      )
 }
 
-export { AdminContext, BugLogsContext, DataContext, DataProvider, ErrorContext, HamburgerMenuContext, ItemsContext, ItemsCardContext, ItemsDtlContext, LoginContext, ManageUserAccountsContext, ManageWatchListSourcesContext, ManageWatchListTypesContext, PageNavigationBarContext, RecommendationsContext, SearchTMDBContext, SetupContext, SharedLayoutContext, TabsContext, WatchListContext, WatchListCardContext, WatchListDtlContext, WatchListStatsContext };
+export { AdminContext, BugLogsContext, DataContext, DataProvider, ErrorContext, HamburgerMenuContext, ItemsContext, ItemsCardContext, ItemsDtlContext, LoginContext, ManageUserAccountsContext, ManageWatchListSourcesContext, ManageWatchListTypesContext, PageNavigationBarContext, RecommendationsContext, SearchTMDBContext, SetupContext, SharedLayoutContext, TabsContext, UpcomingEpisodeContext, WatchListContext, WatchListCardContext, WatchListDtlContext, WatchListStatsContext };

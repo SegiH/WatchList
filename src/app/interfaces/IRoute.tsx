@@ -16,6 +16,7 @@ export default interface IRouteList {
      Login: Route;
      BugLogs: Route;
      Data: Route;
+     Upcoming: Route;
      Setup?: Route;
      "404"?: Route;
 }

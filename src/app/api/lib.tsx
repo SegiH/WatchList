@@ -573,6 +573,25 @@ export const getRecommendationsAPIKey = async () => {
      return recommendations_key;
 }
 
+export const getUpcomingEpisode = async (id: number) => {
+     const tmdb_key = await getTMDBAPIKey();
+
+     if (typeof tmdb_key === "undefined") {
+          throw new Error("TMDB key is missing");
+     }
+
+     const headers = {
+          Authorization: `Bearer ${tmdb_key}`
+     };
+
+     try {
+          const response = await fetch(`https://api.themoviedb.org/3/tv/${id}`, { headers });
+          return await response.json();
+     } catch (error: any) {
+          throw error;
+     }
+}
+
 export const getUserID = async (req: NextRequest) => {
      const userSession = await getUserSession(req);
 
@@ -726,6 +745,7 @@ const loginSuccessfullActions = async (currentUser: IUser) => {
 
 const mapDetailsFields = (details) => {
      const mappedResult = {
+          "ID": details["id"],
           "Title": details["original_name"] || details["title"],
           "IMDBId": details["IMDBId"],
           "Year": typeof details["release_date"] !== "undefined" ? details["release_date"].split("-")[0] : "",
@@ -788,6 +808,8 @@ export const searchTMDBByTT = async (tt: string) => {
                returnVal = mapDetailsFields(returnVal);
                returnVal["IMDBId"] = tt;
           }
+
+          writeLog(JSON.stringify(returnVal));
 
           return returnVal;
      } catch (error: any) {

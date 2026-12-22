@@ -124,19 +124,16 @@
    SHOW CARD
 ========================================= */
 
-.wl-modal .episode-show-card {
+.wl-modal .episode-show-card-modal {
     overflow: hidden;
-
     margin-bottom: 12px;
-
     background: #111827;
     border: 1px solid #1f2937;
     border-radius: 9px;
-
     transition: border-color 0.2s ease;
 }
 
-.wl-modal .episode-show-card:hover {
+.wl-modal .episode-show-card-modal:hover {
     border-color: #374151;
 }
 
@@ -144,17 +141,14 @@
    SHOW BACKDROP
 ========================================= */
 
-.wl-modal .manage-shows-backdrop {
+.wl-modal .manage-shows-backdrop-modal {
     position: relative;
-
     height: 120px;
-
     overflow: hidden;
-
     background-color: #1f2937;
 }
 
-.wl-modal .manage-shows-backdrop img {
+.wl-modal .manage-shows-backdrop-modal img {
     position: absolute;
     inset: 0;
 
@@ -167,7 +161,7 @@
     transition: transform 0.4s ease;
 }
 
-.wl-modal .episode-show-card:hover .manage-shows-backdrop img {
+.wl-modal .episode-show-card-modal:hover .manage-shows-backdrop-modal img {
     transform: scale(1.03);
 }
 
@@ -175,17 +169,14 @@
    BACKDROP CONTENT
 ========================================= */
 
-.wl-modal .episode-show-backdrop-content {
+.wl-modal .episode-show-backdrop-content-modal {
     position: absolute;
-
     left: 16px;
     right: 16px;
-    bottom: 10px;
-
     z-index: 2;
 }
 
-.wl-modal .episode-show-backdrop-content h3 {
+.wl-modal .episode-show-backdrop-content-modal h3 {
     margin: 0;
 
     font-size: 18px;
@@ -196,7 +187,7 @@
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
-.wl-modal .episode-show-backdrop-overlay {
+.wl-modal .episode-show-backdrop-overlay-modal {
     position: absolute;
     inset: 0;
 
@@ -218,7 +209,7 @@
    SHOW DETAILS
 ========================================= */
 
-.wl-modal .episode-show-info {
+.wl-modal .episode-show-info-modal {
     padding: 10px 14px;
 
     display: flex;
@@ -228,7 +219,7 @@
     gap: 10px;
 }
 
-.wl-modal .episode-show-footer {
+.wl-modal .episode-show-footer-modal {
     display: flex;
     flex-wrap: wrap;
 

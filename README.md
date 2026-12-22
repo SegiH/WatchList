@@ -1,35 +1,110 @@
 # WatchList
-WatchList is a multi-user app that lets you track the movies and TV shows that you watch.
 
-You can use this app to track how many times you watched something, where you watched it and when you watched it. You can also rate movies or shows and get recommendations based on the movie or show you are looking at.
+WatchList is a multi-user application that lets you keep track of the movies and TV shows you watch. It uses a small JSON database to store your viewing history, including your logged movies and TV shows.
 
-After adding information for a while, WatchList will generate statistics to show you trends for favorite movies and tv shows and more.
+## Features
+With WatchList, you can:
 
-It is possible to add a WatchList record by searching IMDB if you add a free TMDB API key. More info is available in INSTALL.md.
+    1. Track your viewing history: Record how many times you've watched a movie or TV show, where you watched it, and when you watched it.
+    2. Rate movies and TV shows: Keep track of your ratings and opinions.
+    3. Get recommendations: Discover recommendations based on the movie or TV show you're currently viewing.
+    4. View statistics: WatchList generates statistics and charts based on your viewing history, helping you discover trends and identify your favorite movies and TV shows.
+    5. Track upcoming episodes: Add your favorite TV shows to your Upcoming Episodes list to keep track of their upcoming episodes and release dates.
 
-You can add a movie or show by adding the tt value from IMDB which is at the beginning of the IMDB url.
+## Installation
 
-Watchlist uses caching so movie or TV shows images are saved locally and will not be downloaded again, unless you clear your browser cache.
+For complete installation instructions, configuration details, and additional information, see INSTALL.md.
 
-WatchList uses a JSON database to store your logged movie and TV shows.
+## Adding Movies and TV Shows
 
-WatchList can be run as a web app. If you use Google Chrome or Edge, you can also install WatchList as a desktop application by installing it as a [Progressive Web Application](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps) (PWA) where it runs on a desktop or mobile device and looks like a native desktop application. See INSTALL.MD for details.
+WatchList supports two ways to add movies and TV shows:
+1. Manual Entry: You can manually add a movie or TV show by entering its information directly into WatchList. This method does not require an API key.
 
-Docker is also supported. See INSTALL.MD for details.
+2. IMDb Search: WatchList also supports adding movies and TV shows using IMDb information. This requires a free TMDB API key.
 
-# Demo Mode
-You can test out WatchList in demo mode without any setup. Adding and saving is currently disabled in demo mode.
+    There are two ways to find and add a movie or TV show using IMDb:
 
-1. Check out the code and go to the root directory of the project in a command prompt
-1. Run the following commands:
-1. `npm install`
-1. `npm run build`
-1. `npm run start`
-1. Visit `http://localhost:3000` in your browser and log in with demo as the username and password.
+    a. Search by Name: Search for a movie or TV show by entering its title. WatchList will search IMDb and let you select the item you want to add.
+    
+    b. Search by IMDb TT ID: Enter the IMDb TT ID directly to find the movie or TV show you want to add.
 
-Please be aware that adding or saving a record, admin page, data page and imdb search are disabled in demo mode.
-# Installation
-Installation instructions and more detailed information can be found in INSTALL.md
+The IMDb TT ID can be found at the beginning of an IMDb URL.
+
+For example, in the following IMDb URL:
+
+https://www.imdb.com/title/tt0133093/
+
+The IMDb TT ID is:
+
+tt0133093
+
+See INSTALL.md for instructions on obtaining and configuring a free TMDB API key.
+Upcoming Episodes
+
+## Upcoming Episodes
+
+WatchList also lets you keep track of upcoming episodes of your favorite TV shows.
+
+Simply add a show to your Upcoming Episodes list using its IMDb TT ID. WatchList can then help you keep track of upcoming episodes and their release dates.
+
+## Image Caching
+
+WatchList uses caching to store movie and TV show images locally in your browser. This means images don't need to be downloaded again every time you use the application, reducing unnecessary downloads and improving performance.
+
+Images may need to be downloaded again if your browser cache is cleared.
+Data Storage
+
+## Progressive Web App (PWA)
+
+WatchList can be run as a web application. If you're using Google Chrome or Microsoft Edge, you can also install it as a Progressive Web App (PWA).
+
+A PWA allows WatchList to run on your desktop or mobile device and provides an experience similar to a native application.
+
+See INSTALL.md for installation instructions.
+Docker Support
+
+WatchList also supports Docker for easy deployment and setup.
+
+See INSTALL.md for more information.
+
+### Demo Mode
+
+You can try WatchList in demo mode without having to configure or install a database.
+
+Please note: Adding and saving records is disabled in demo mode.
+Running Demo Mode
+
+    Check out the project code and navigate to the root directory in a command prompt or terminal.
+    Install the dependencies:
+    bash
+
+    npm install
+
+    Build the application:
+    bash
+
+    npm run build
+
+    Start WatchList:
+    bash
+
+    npm run start
+
+    Open your browser and navigate to:
+
+    http://localhost:3000
+    Log in using the following credentials:
+        Username: demo
+        Password: demo
+
+Demo Mode Limitations
+
+The following features are disabled in demo mode:
+
+    Adding or saving records.
+    Admin console.
+    Data page.
+    IMDb search.
 
 # Screenshots
 ### Main WatchList
@@ -63,4 +138,4 @@ Installation instructions and more detailed information can be found in INSTALL.
 ![Admin - Manage Sources](https://github.com/SegiH/WatchList-NextJS/blob/main/screenshots/Admin-ManageSources.png?raw=true)
 
 ### Admin Console - Manage Types
-![Admin - Manage Types](https://github.com/SegiH/WatchList-NextJS/blob/main/screenshots/Admin-ManageTypes.png?raw=true)
+![Admin - Manage Types](https://github.com/SegiH/WatchList-NextJS/blob/main/screenshots/Admin-ManageTypes.png?raw=t

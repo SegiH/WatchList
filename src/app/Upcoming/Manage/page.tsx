@@ -148,8 +148,8 @@ export default function ManageShows() {
                         </div>
                     ) : (
                         upcomingEpisodes.sort((a, b) => a.UpcomingEpisodeName.localeCompare(b.UpcomingEpisodeName)).map((show: any, index: number) => (
-                            <div className="episode-show-card" key={show.UpcomingEpisodeTMDBID || index}>
-                                <div className="manage-shows-backdrop">
+                            <div className="episode-show-card-modal" key={show.UpcomingEpisodeTMDBID || index}>
+                                <div className="manage-shows-backdrop-modal">
                                     {show.backdrop_path && (
                                         <img
                                             src={`https://image.tmdb.org/t/p/w780${show.backdrop_path}`}
@@ -157,21 +157,21 @@ export default function ManageShows() {
                                         />
                                     )}
 
-                                    <div className="episode-show-backdrop-overlay" />
+                                    <div className="episode-show-backdrop-overlay-modal" />
 
-                                    <div className="episode-show-backdrop-content">
+                                    <div className="episode-show-backdrop-content-modal">
                                         <h3>{show.UpcomingEpisodeName}</h3>
 
                                         {show.overview && (
-                                            <p className="episode-show-overview">
+                                            <p className="episode-show-overview-modal">
                                                 {show.overview}
                                             </p>
                                         )}
                                     </div>
                                 </div>
 
-                                <div className="episode-show-info">
-                                    <div className="episode-show-footer">
+                                <div className="episode-show-info-modal">
+                                    <div className="episode-show-footer-modal">
                                         <span>
                                             First aired: {formatDate(show.first_air_date)}
                                         </span>
